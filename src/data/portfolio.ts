@@ -1,0 +1,282 @@
+/**
+ * All portfolio content lives here. Edit this file to update the site.
+ * Optional fields (links, images, resume) appear on the page once filled in.
+ */
+
+export const profile = {
+  name: "Laasya Shanmukhi Sai Kanneganti",
+  shortName: "Laasya",
+  logo: "LSK",
+  roles: [
+    "Aspiring Software Engineer",
+    "AI & RAG Developer",
+    "Full-Stack Developer",
+  ],
+  tagline: "Turning complex problems into intelligent, scalable digital solutions.",
+  description:
+    "I'm passionate about artificial intelligence, full-stack development, and building impactful applications that solve real-world problems.",
+  about: [
+    "I am a Computer Science and Engineering undergraduate at Malla Reddy Engineering College for Women, Hyderabad, with a strong foundation in Python, Data Structures and Algorithms, Object-Oriented Programming, and full-stack web development.",
+    "My interests include Generative AI, Retrieval-Augmented Generation, intelligent applications, databases, and building scalable software solutions. I enjoy learning new technologies and transforming ideas into meaningful real-world projects.",
+  ],
+  email: "laasyashanmukhisaik@gmail.com",
+  github: "https://github.com/Laasya80",
+  linkedin: "https://www.linkedin.com/in/laasya-shanmukhi-sai-kanneganti-66a3972b9",
+  location: "Hyderabad, Telangana, India",
+  /** URL of the resume PDF. Set to null to hide the download until a PDF is added. */
+  resumeUrl: "/Laasya_Kanneganti_Resume.pdf" as string | null,
+  /** URL of the portrait photo. Set to null to show the monogram frame instead. */
+  portraitUrl: "/portrait.jpg" as string | null,
+};
+
+export const stats = [
+  { value: 8.2, decimals: 1, suffix: "/10", label: "CGPA" },
+  { value: 2, decimals: 0, suffix: "", label: "Featured Projects" },
+  { value: 1, decimals: 0, suffix: "", label: "AI Internship" },
+  { value: 4, decimals: 0, suffix: "", label: "Certifications" },
+] as const;
+
+export type SkillIconKey =
+  | "python"
+  | "java"
+  | "javascript"
+  | "typescript"
+  | "sql"
+  | "dsa"
+  | "oop"
+  | "html"
+  | "css"
+  | "nextjs"
+  | "tailwind"
+  | "flask"
+  | "rest"
+  | "genai"
+  | "llm"
+  | "rag"
+  | "embeddings"
+  | "semantic"
+  | "hybrid"
+  | "mysql"
+  | "postgresql"
+  | "supabase"
+  | "pgvector"
+  | "git"
+  | "github"
+  | "vscode";
+
+export type SkillCategory = {
+  title: string;
+  blurb: string;
+  skills: { name: string; icon: SkillIconKey }[];
+};
+
+export const skillCategories: SkillCategory[] = [
+  {
+    title: "Programming Languages",
+    blurb: "The languages I write and think in.",
+    skills: [
+      { name: "Python", icon: "python" },
+      { name: "Java (Basics)", icon: "java" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "SQL", icon: "sql" },
+    ],
+  },
+  {
+    title: "Artificial Intelligence",
+    blurb: "Grounded, retrieval-driven AI applications.",
+    skills: [
+      { name: "Generative AI", icon: "genai" },
+      { name: "LLM APIs", icon: "llm" },
+      { name: "Retrieval-Augmented Generation", icon: "rag" },
+      { name: "Embeddings", icon: "embeddings" },
+      { name: "Semantic Search", icon: "semantic" },
+      { name: "Hybrid Search", icon: "hybrid" },
+    ],
+  },
+  {
+    title: "Web Development",
+    blurb: "Interfaces and APIs, end to end.",
+    skills: [
+      { name: "HTML", icon: "html" },
+      { name: "CSS", icon: "css" },
+      { name: "Next.js", icon: "nextjs" },
+      { name: "Tailwind CSS", icon: "tailwind" },
+      { name: "Flask", icon: "flask" },
+      { name: "REST APIs", icon: "rest" },
+    ],
+  },
+  {
+    title: "Databases",
+    blurb: "Relational and vector storage.",
+    skills: [
+      { name: "MySQL", icon: "mysql" },
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "Supabase", icon: "supabase" },
+      { name: "pgvector", icon: "pgvector" },
+    ],
+  },
+  {
+    title: "Computer Science Fundamentals",
+    blurb: "The foundation under everything else.",
+    skills: [
+      { name: "Data Structures & Algorithms", icon: "dsa" },
+      { name: "Object-Oriented Programming", icon: "oop" },
+    ],
+  },
+  {
+    title: "Developer Tools",
+    blurb: "My everyday workbench.",
+    skills: [
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github" },
+      { name: "VS Code", icon: "vscode" },
+    ],
+  },
+];
+
+export type Project = {
+  id: "uniregbot" | "timetable";
+  index: string;
+  name: string;
+  subtitle: string;
+  duration: string;
+  description: string;
+  highlightsTitle: string;
+  highlights: string[];
+  metrics?: { value: string; label: string }[];
+  stack: string[];
+  /** Only real links. Buttons appear when a URL is set. */
+  links: { project?: string; github?: string; demo?: string };
+};
+
+export const projects: Project[] = [
+  {
+    id: "uniregbot",
+    index: "01",
+    name: "UniRegBot",
+    subtitle: "AI-Powered University Regulations Assistant",
+    duration: "July 2026 – September 2026",
+    description:
+      "A multi-role RAG application designed to provide students and faculty with accurate, source-grounded answers from university regulations, examination rules, and academic policy documents.",
+    highlightsTitle: "Key features",
+    highlights: [
+      "AI-powered question answering",
+      "PDF extraction and intelligent document chunking",
+      "Embeddings and hybrid retrieval",
+      "Page-level source citations",
+      "Student, Faculty, and Admin portals",
+      "Role-based authentication",
+      "Persistent chat history",
+      "Regulation comparison and document management",
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "pgvector", "RAG", "LLM APIs"],
+    links: {
+      github: "https://github.com/Laasya80/UniRegBot",
+      demo: "https://uniregbot-laasya.netlify.app/",
+    },
+  },
+  {
+    id: "timetable",
+    index: "02",
+    name: "Automated Timetable Generator",
+    subtitle: "Academic scheduling, automated",
+    duration: "February 2026 – April 2026",
+    description:
+      "A web-based academic scheduling system that automates timetable creation, detects scheduling conflicts, and ensures efficient allocation of faculty, classrooms, subjects, and time slots.",
+    highlightsTitle: "Key highlights",
+    highlights: [
+      "Automated timetable scheduling",
+      "Teacher and classroom conflict detection",
+      "Balanced faculty workloads",
+    ],
+    stack: ["Python", "Flask", "MySQL", "HTML", "CSS"],
+    links: {
+      github: "https://github.com/Laasya80/Automated-Timetable-Generator",
+      demo: "https://laasya80-timetable-studio.onrender.com",
+    },
+  },
+];
+
+export const experience = [
+  {
+    company: "VISWAM.AI",
+    role: "Summer of AI Intern",
+    period: "June 2025 – July 2025",
+    points: [
+      "Completed a four-week AI internship.",
+      "Built and evaluated a predictive machine learning model using Python.",
+      "Gained practical experience in data preprocessing and analysis.",
+      "Collaborated with peers to develop applied AI solutions.",
+    ],
+  },
+];
+
+export const education = [
+  {
+    school: "Malla Reddy Engineering College for Women",
+    detail: "B.Tech in Computer Science and Engineering",
+    period: "2023–2027",
+    score: "CGPA: 8.2/10",
+  },
+  {
+    school: "Narayana Junior College",
+    detail: "Senior Secondary",
+    period: "2021–2023",
+    score: "88%",
+  },
+  {
+    school: "Vijays Vibgyor International School",
+    detail: "Secondary School",
+    period: "2015–2020",
+    score: "CGPA: 10/10",
+  },
+];
+
+export const achievements = [
+  {
+    kind: "Research",
+    title: "Research paper presented at ICDCA 2026",
+    body: "Presented the research paper “An Enhanced Deep Learning Framework for Real-Time Object Detection and Waste Classification Using YOLOv8 & ViT” at ICDCA 2026, organized by KSSEM, Karnataka.",
+  },
+  {
+    kind: "Hackathon",
+    title: "Top 1,000 at Hack With Hyderabad",
+    body: "Ranked among the top 1,000 of over 3,000 participating teams at Hack With Hyderabad.",
+  },
+  {
+    kind: "Community",
+    title: "Tech Team, Hidden Hours",
+    body: "Tech Team member at the Hidden Hours event, presented by Curious, contributing to technical execution and operations.",
+  },
+] as const;
+
+export type Certification = {
+  title: string;
+  issuer: string;
+  platform: string;
+  /** Add a certificate image URL and/or a verification link when available. */
+  imageUrl?: string;
+  verifyUrl?: string;
+};
+
+export const certifications: Certification[] = [
+  {
+    title: "GenAI Powered Data Analytics Job Simulation",
+    issuer: "Tata Group",
+    platform: "Forage",
+  },
+  { title: "Data Analytics Job Simulation", issuer: "Deloitte", platform: "Forage" },
+  { title: "Solutions Architecture Job Simulation", issuer: "AWS", platform: "Forage" },
+  { title: "Introduction to Artificial Intelligence", issuer: "IBM", platform: "IBM SkillsBuild" },
+];
+
+export const navItems = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "achievements", label: "Achievements" },
+  { id: "contact", label: "Contact" },
+] as const;

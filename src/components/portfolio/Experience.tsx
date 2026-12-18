@@ -1,0 +1,118 @@
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { Briefcase, GraduationCap } from "lucide-react";
+import { education, experience } from "@/data/portfolio";
+import { Reveal, Section } from "./motion";
+
+/** Vertical line that draws itself as the timeline scrolls through the viewport. */
+function Timeline({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLOListElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
+  return (
+    <ol ref={ref} className="relative space-y-6 pl-10 sm:pl-14">
+      <span
+        aria-hidden
+        className="absolute bottom-2 left-[15px] top-2 w-px bg-hairline sm:left-[23px]"
+      />
+      <motion.span
+        aria-hidden
+        className="absolute bottom-2 left-[15px] top-2 w-px origin-top bg-brand sm:left-[23px]"
+        style={{ scaleY: reduce ? 1 : scaleY }}
+      />
+      {children}
+    </ol>
+  );
+}
+
+function Node({ children }: { children: React.ReactNode }) {
+  return (
+    <span
+      aria-hidden
+      className="glass-strong absolute -left-10 top-5 grid h-8 w-8 place-items-center rounded-full text-cyan sm:-left-14 sm:h-12 sm:w-12"
+    >
+      {children}
+    </span>
+  );
+}
+
+export function Experience() {
+  return (
+    <Section
+      id="experience"
+      eyebrow="Experience & education"
+      title={
+        <>
+          Where I've <span className="text-gradient">learned and built.</span>
+        </>
+      }
+    >
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-10">
+        <div>
+          <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+            Work experience
+          </h3>
+          <Timeline>
+            {experience.map((job) => (
+              <li key={job.company} className="relative">
+                <Node>
+                  <Briefcase className="h-4 w-4 sm:h-5 sm:w-5" />
+                </Node>
+                <Reveal>
+                  <article className="glass gradient-border rounded-3xl p-6 sm:p-7">
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-cyan">
+                      {job.period}
+                    </p>
+                    <h4 className="mt-2 text-2xl font-semibold">{job.company}</h4>
+                    <p className="mt-1 text-muted-foreground">{job.role}</p>
+                    <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                      {job.points.map((p) => (
+                        <li key={p} className="flex gap-3">
+                          <span
+                            aria-hidden
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet"
+                          />
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
+              </li>
+            ))}
+          </Timeline>
+        </div>
+
+        <div id="education">
+          <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+            Education
+          </h3>
+          <Timeline>
+            {education.map((e, i) => (
+              <li key={e.school} className="relative">
+                <Node>
+                  <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5" />
+                </Node>
+                <Reveal delay={i * 0.08}>
+                  <article className="glass rounded-3xl p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                      <p className="text-xs font-medium uppercase tracking-[0.2em] text-cyan">
+                        {e.period}
+                      </p>
+                      <p className="rounded-full bg-violet/15 px-3 py-1 text-xs font-semibold text-lavender">
+                        {e.score}
+                      </p>
+                    </div>
+                    <h4 className="mt-3 text-lg font-semibold leading-snug">{e.school}</h4>
+                    <p className="mt-1 text-sm text-muted-foreground">{e.detail}</p>
+                  </article>
+                </Reveal>
+              </li>
+            ))}
+          </Timeline>
+        </div>
+      </div>
+    </Section>
+  );
+}
