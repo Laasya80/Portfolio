@@ -236,14 +236,6 @@ export function Achievements() {
                       </div>
                       <h4 className="mt-2 font-semibold leading-snug">{cert.title}</h4>
                       <p className="mt-1 text-sm text-muted-foreground">{cert.issuer}</p>
-                      {cert.certId ? (
-                        <p
-                          className="mt-2 truncate font-mono text-[11px] text-muted-foreground"
-                          title={`Certificate ID: ${cert.certId}`}
-                        >
-                          ID: {cert.certId}
-                        </p>
-                      ) : null}
                       <CertificationActions cert={cert} />
                     </div>
                   </article>

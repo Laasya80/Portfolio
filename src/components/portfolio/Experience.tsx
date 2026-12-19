@@ -64,11 +64,6 @@ function CertificateActions({ job }: { job: ExperienceItem }) {
           <Award aria-hidden className="h-4 w-4 text-cyan" />
           Internship Certificate
         </p>
-        {job.verifyCode ? (
-          <span className="rounded-full bg-violet/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-lavender">
-            ID: {job.verifyCode}
-          </span>
-        ) : null}
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2">

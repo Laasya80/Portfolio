@@ -206,7 +206,6 @@ export type ExperienceItem = {
   certificateUrl?: string;
   certificateFilename?: string;
   verifyUrl?: string;
-  verifyCode?: string;
 };
 
 export const experience: ExperienceItem[] = [
@@ -225,7 +224,6 @@ export const experience: ExperienceItem[] = [
     certificateUrl: "/VISWAM_AI_Internship_Certificate.pdf",
     certificateFilename: "VISWAM_AI_Internship_Certificate.pdf",
     verifyUrl: "https://learning.swecha.org/mod/customcert/verify_certificate.php",
-    verifyCode: "d9wKjoEc7A",
   },
 ];
 
@@ -285,7 +283,6 @@ export type Certification = {
   issuer: string;
   platform: string;
   date?: string;
-  certId?: string;
   /** Add a certificate image URL, PDF URL, and/or verification link when available. */
   imageUrl?: string;
   pdfUrl?: string;
@@ -315,7 +312,6 @@ export const certifications: Certification[] = [
     issuer: "Cognizant",
     platform: "Superset",
     date: "2026",
-    certId: "SUPERSET-618BE-7A010",
     pdfUrl: "/certificates/cognizant-technoverse-2026.pdf",
     pdfFilename: "Cognizant_Technoverse_2026_Certificate.pdf",
   },
@@ -324,7 +320,6 @@ export const certifications: Certification[] = [
     issuer: "Cisco",
     platform: "Cisco Networking Academy",
     date: "Jun 2026",
-    certId: "9b1a5c54-aa1f-49f6-9159-856107050354",
     pdfUrl: "/certificates/cisco-python-essentials-1.pdf",
     pdfFilename: "Cisco_Python_Essentials_1_Certificate.pdf",
   },
@@ -333,7 +328,6 @@ export const certifications: Certification[] = [
     issuer: "Tata Group",
     platform: "Forage",
     date: "May 2026",
-    certId: "n5B9GEQXeoj8jCSzp",
     pdfUrl: "/certificates/tata-genai-data-analytics.pdf",
     pdfFilename: "Tata_GenAI_Data_Analytics_Certificate.pdf",
   },
@@ -342,7 +336,6 @@ export const certifications: Certification[] = [
     issuer: "AWS",
     platform: "Forage",
     date: "Jul 2025",
-    certId: "S4KxTmDHZZwfP2n8q",
     pdfUrl: "/certificates/aws-solutions-architecture.pdf",
     pdfFilename: "AWS_Solutions_Architecture_Certificate.pdf",
   },
@@ -351,7 +344,6 @@ export const certifications: Certification[] = [
     issuer: "IBM",
     platform: "IBM SkillsBuild",
     date: "Dec 2025",
-    certId: "ALM-COURSE_4058918",
     pdfUrl: "/certificates/ibm-intro-ai.pdf",
     pdfFilename: "IBM_Intro_to_AI_Certificate.pdf",
   },
