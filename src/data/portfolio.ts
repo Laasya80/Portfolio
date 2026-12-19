@@ -198,17 +198,36 @@ export const projects: Project[] = [
   },
 ];
 
-export const experience = [
+export type ExperienceItem = {
+  company: string;
+  role: string;
+  period: string;
+  points: string[];
+  certificateUrl?: string;
+  certificateFilename?: string;
+  verifyUrl?: string;
+  verifyCode?: string;
+  gitlabUrl?: string;
+};
+
+export const experience: ExperienceItem[] = [
   {
-    company: "VISWAM.AI",
-    role: "Summer of AI Intern",
-    period: "June 2025 – July 2025",
+    company: "Swecha – IIIT Hyderabad (VISWAM.AI Internship)",
+    role: "AI-Powered Voice Avatar Development",
+    period: "June 29, 2025 – July 27, 2025",
     points: [
-      "Completed a four-week AI internship.",
-      "Built and evaluated a predictive machine learning model using Python.",
-      "Gained practical experience in data preprocessing and analysis.",
-      "Collaborated with peers to develop applied AI solutions.",
+      "Completed assigned learning modules focused on language model development and corpus preparation.",
+      "Collected and structured text corpus data according to the prescribed dataset format.",
+      "Prepared and uploaded datasets for custom language model training.",
+      "Worked on training the model using the collected corpus and developing a voice-avatar system.",
+      "Evaluated language model performance using Perplexity.",
+      "Managed project deliverables and code submissions through GitLab.",
     ],
+    certificateUrl: "/VISWAM_AI_Internship_Certificate.pdf",
+    certificateFilename: "VISWAM_AI_Internship_Certificate.pdf",
+    verifyUrl: "https://learning.swecha.org/mod/customcert/verify_certificate.php",
+    verifyCode: "d9wKjoEc7A",
+    gitlabUrl: "https://code.swecha.org/laasya_4",
   },
 ];
 
