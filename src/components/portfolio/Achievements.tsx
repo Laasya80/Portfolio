@@ -16,7 +16,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { achievements, certifications, type Achievement } from "@/data/portfolio";
+import { achievements, certifications, type Achievement, type Certification } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { Reveal, Section, TiltCard } from "./motion";
 
@@ -104,6 +104,69 @@ function AchievementCertificate({ item, featured }: { item: Achievement; feature
   );
 }
 
+function CertificationActions({ cert }: { cert: Certification }) {
+  if (!cert.pdfUrl && !cert.verifyUrl) return null;
+  const filename = cert.pdfFilename ?? `${cert.issuer}_Certificate.pdf`;
+
+  return (
+    <div className="mt-auto flex flex-wrap gap-2 pt-4">
+      {cert.pdfUrl ? (
+        <>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button type="button" variant="brand" size="pillSm">
+                <Eye aria-hidden />
+                View
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="flex h-[88vh] w-[calc(100vw-2rem)] max-w-4xl flex-col gap-3 rounded-3xl border border-hairline bg-card p-4 text-card-foreground shadow-2xl sm:p-6">
+              <DialogHeader className="flex-row items-center justify-between gap-3 space-y-0 pr-8">
+                <DialogTitle className="truncate font-display text-base font-semibold sm:text-lg">
+                  {cert.issuer} — {cert.title}
+                </DialogTitle>
+                <div className="flex shrink-0 items-center gap-2">
+                  <Button asChild variant="glass" size="pillSm">
+                    <a href={cert.pdfUrl} target="_blank" rel="noreferrer">
+                      <ExternalLink aria-hidden />
+                      <span className="hidden sm:inline">Open in tab</span>
+                    </a>
+                  </Button>
+                  <Button asChild variant="brand" size="pillSm">
+                    <a href={cert.pdfUrl} download={filename}>
+                      <Download aria-hidden />
+                      <span className="hidden sm:inline">Download</span>
+                    </a>
+                  </Button>
+                </div>
+              </DialogHeader>
+              <div className="min-h-0 flex-1 overflow-hidden rounded-2xl border border-hairline bg-background">
+                <iframe
+                  src={`${cert.pdfUrl}#navpanes=0&view=FitH`}
+                  title={`${cert.issuer} ${cert.title} certificate`}
+                  className="h-full w-full"
+                />
+              </div>
+            </DialogContent>
+          </Dialog>
+          <Button asChild variant="glass" size="pillSm">
+            <a href={cert.pdfUrl} download={filename} aria-label={`Download ${cert.title}`}>
+              <Download aria-hidden />
+            </a>
+          </Button>
+        </>
+      ) : null}
+      {cert.verifyUrl ? (
+        <Button asChild variant="glass" size="pillSm">
+          <a href={cert.verifyUrl} target="_blank" rel="noreferrer">
+            <ExternalLink aria-hidden />
+            Verify
+          </a>
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
 export function Achievements() {
   return (
     <Section
@@ -187,21 +250,25 @@ export function Achievements() {
                       )}
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">
-                        {cert.platform}
-                      </p>
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">
+                          {cert.platform}
+                        </p>
+                        {cert.date ? (
+                          <span className="text-xs text-muted-foreground">{cert.date}</span>
+                        ) : null}
+                      </div>
                       <h4 className="mt-2 font-semibold leading-snug">{cert.title}</h4>
                       <p className="mt-1 text-sm text-muted-foreground">{cert.issuer}</p>
-                      {cert.verifyUrl ? (
-                        <a
-                          href={cert.verifyUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-violet hover:underline"
+                      {cert.certId ? (
+                        <p
+                          className="mt-2 truncate font-mono text-[11px] text-muted-foreground"
+                          title={`Certificate ID: ${cert.certId}`}
                         >
-                          Verify certificate <ExternalLink aria-hidden className="h-3.5 w-3.5" />
-                        </a>
+                          ID: {cert.certId}
+                        </p>
                       ) : null}
+                      <CertificationActions cert={cert} />
                     </div>
                   </article>
                 </TiltCard>
