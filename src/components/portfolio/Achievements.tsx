@@ -1,9 +1,108 @@
-import { Award, BadgeCheck, ExternalLink, FileText, Trophy, Users } from "lucide-react";
-import { achievements, certifications } from "@/data/portfolio";
+import {
+  Award,
+  BadgeCheck,
+  Download,
+  ExternalLink,
+  Eye,
+  FileText,
+  Trophy,
+  Users,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { achievements, certifications, type Achievement } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { Reveal, Section, TiltCard } from "./motion";
 
 const kindIcon = { Research: FileText, Hackathon: Trophy, Community: Users } as const;
+
+function AchievementCertificate({ item, featured }: { item: Achievement; featured: boolean }) {
+  if (!item.certificateUrl) return null;
+  const filename = item.certificateFilename ?? "Certificate.jpg";
+
+  return (
+    <Dialog>
+      <div
+        className={cn(
+          featured
+            ? "mt-6 w-full shrink-0 lg:mt-0 lg:w-80"
+            : "mt-5 flex flex-col gap-3",
+        )}
+      >
+        <DialogTrigger asChild>
+          <button
+            type="button"
+            aria-label={`View certificate for ${item.title}`}
+            className="group relative block w-full overflow-hidden rounded-2xl border border-hairline bg-background/60 text-left transition-colors hover:border-cyan/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <img
+              src={item.certificateUrl}
+              alt={`${item.title} certificate`}
+              loading="lazy"
+              className="aspect-[1.42/1] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+            <span className="absolute inset-0 flex items-center justify-center bg-background/50 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+              <span className="glass-strong inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-foreground">
+                <Eye aria-hidden className="h-3.5 w-3.5 text-cyan" />
+                View certificate
+              </span>
+            </span>
+          </button>
+        </DialogTrigger>
+
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          <DialogTrigger asChild>
+            <Button type="button" variant="brand" size="pillSm">
+              <Eye aria-hidden />
+              View Certificate
+            </Button>
+          </DialogTrigger>
+          <Button asChild variant="glass" size="pillSm">
+            <a href={item.certificateUrl} download={filename}>
+              <Download aria-hidden />
+              Download
+            </a>
+          </Button>
+        </div>
+      </div>
+
+      <DialogContent className="flex max-h-[90vh] w-[calc(100vw-2rem)] max-w-4xl flex-col gap-3 rounded-3xl border border-hairline bg-card p-4 text-card-foreground shadow-2xl sm:p-6">
+        <DialogHeader className="flex-row items-center justify-between gap-3 space-y-0 pr-8">
+          <DialogTitle className="truncate font-display text-base font-semibold sm:text-lg">
+            {item.title}
+          </DialogTitle>
+          <div className="flex shrink-0 items-center gap-2">
+            <Button asChild variant="glass" size="pillSm">
+              <a href={item.certificateUrl} target="_blank" rel="noreferrer">
+                <ExternalLink aria-hidden />
+                <span className="hidden sm:inline">Open in tab</span>
+              </a>
+            </Button>
+            <Button asChild variant="brand" size="pillSm">
+              <a href={item.certificateUrl} download={filename}>
+                <Download aria-hidden />
+                <span className="hidden sm:inline">Download</span>
+              </a>
+            </Button>
+          </div>
+        </DialogHeader>
+        <div className="min-h-0 flex-1 overflow-auto rounded-2xl border border-hairline bg-background p-2">
+          <img
+            src={item.certificateUrl}
+            alt={`${item.title} certificate`}
+            className="mx-auto max-h-[72vh] w-auto rounded-xl object-contain"
+          />
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 export function Achievements() {
   return (
@@ -19,32 +118,36 @@ export function Achievements() {
       <div className="grid gap-5 lg:grid-cols-2">
         {achievements.map((a, i) => {
           const Icon = kindIcon[a.kind];
+          const featured = i === 0;
           return (
-            <Reveal key={a.title} delay={i * 0.08} className={cn(i === 0 && "lg:col-span-2")}>
-              <TiltCard max={i === 0 ? 3 : 7} className="h-full">
+            <Reveal key={a.title} delay={i * 0.08} className={cn(featured && "lg:col-span-2")}>
+              <TiltCard max={featured ? 3 : 7} className="h-full">
                 <article
                   className={cn(
                     "glass gradient-border h-full rounded-3xl p-6 sm:p-8",
-                    i === 0 && "ambient lg:flex lg:items-center lg:gap-8",
+                    featured && "ambient lg:flex lg:items-center lg:gap-8",
                   )}
                 >
-                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand text-primary-foreground shadow-glow">
-                    <Icon aria-hidden className="h-6 w-6" />
-                  </span>
-                  <div className={cn("min-w-0", i === 0 ? "mt-5 lg:mt-0" : "mt-5")}>
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan">
-                      {a.kind}
-                    </p>
-                    <h3
-                      className={cn(
-                        "mt-2 font-semibold",
-                        i === 0 ? "text-2xl sm:text-3xl" : "text-xl",
-                      )}
-                    >
-                      {a.title}
-                    </h3>
-                    <p className="mt-3 leading-relaxed text-muted-foreground">{a.body}</p>
+                  <div className={cn("min-w-0 flex-1", featured && "lg:flex lg:items-start lg:gap-6")}>
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand text-primary-foreground shadow-glow">
+                      <Icon aria-hidden className="h-6 w-6" />
+                    </span>
+                    <div className={cn("min-w-0", featured ? "mt-5 lg:mt-0" : "mt-5")}>
+                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan">
+                        {a.kind}
+                      </p>
+                      <h3
+                        className={cn(
+                          "mt-2 font-semibold",
+                          featured ? "text-2xl sm:text-3xl" : "text-xl",
+                        )}
+                      >
+                        {a.title}
+                      </h3>
+                      <p className="mt-3 leading-relaxed text-muted-foreground">{a.body}</p>
+                    </div>
                   </div>
+                  <AchievementCertificate item={a} featured={featured} />
                 </article>
               </TiltCard>
             </Reveal>

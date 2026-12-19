@@ -250,23 +250,35 @@ export const education = [
   },
 ];
 
-export const achievements = [
+export type Achievement = {
+  kind: "Research" | "Hackathon" | "Community";
+  title: string;
+  body: string;
+  certificateUrl?: string;
+  certificateFilename?: string;
+};
+
+export const achievements: Achievement[] = [
   {
     kind: "Research",
     title: "Research paper presented at ICDCA 2026",
     body: "Presented the research paper “An Enhanced Deep Learning Framework for Real-Time Object Detection and Waste Classification Using YOLOv8 & ViT” at ICDCA 2026, organized by KSSEM, Karnataka.",
+    certificateUrl: "/icdca-2026-certificate.jpg",
+    certificateFilename: "ICDCA_2026_Certificate.jpg",
   },
   {
     kind: "Hackathon",
     title: "Top 1,000 at Hack With Hyderabad",
     body: "Ranked among the top 1,000 of over 3,000 participating teams at Hack With Hyderabad.",
+    certificateUrl: "/hack-with-hyderabad-certificate.jpg",
+    certificateFilename: "Hack_With_Hyderabad_Certificate.jpg",
   },
   {
     kind: "Community",
     title: "Tech Team, Hidden Hours",
     body: "Tech Team member at the Hidden Hours event, presented by Curious, contributing to technical execution and operations.",
   },
-] as const;
+];
 
 export type Certification = {
   title: string;
