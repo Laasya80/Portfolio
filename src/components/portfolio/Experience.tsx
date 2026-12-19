@@ -6,7 +6,6 @@ import {
   Download,
   ExternalLink,
   Eye,
-  GitBranch,
   GraduationCap,
   ShieldCheck,
 } from "lucide-react";
@@ -55,7 +54,7 @@ function Node({ children }: { children: React.ReactNode }) {
 }
 
 function CertificateActions({ job }: { job: ExperienceItem }) {
-  if (!job.certificateUrl && !job.verifyUrl && !job.gitlabUrl) return null;
+  if (!job.certificateUrl && !job.verifyUrl) return null;
   const filename = job.certificateFilename ?? "Certificate.pdf";
 
   return (
@@ -126,15 +125,6 @@ function CertificateActions({ job }: { job: ExperienceItem }) {
             <a href={job.verifyUrl} target="_blank" rel="noreferrer">
               <ShieldCheck aria-hidden />
               Verify
-            </a>
-          </Button>
-        ) : null}
-
-        {job.gitlabUrl ? (
-          <Button asChild variant="glass" size="pillSm">
-            <a href={job.gitlabUrl} target="_blank" rel="noreferrer">
-              <GitBranch aria-hidden />
-              GitLab
             </a>
           </Button>
         ) : null}

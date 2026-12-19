@@ -207,7 +207,6 @@ export type ExperienceItem = {
   certificateFilename?: string;
   verifyUrl?: string;
   verifyCode?: string;
-  gitlabUrl?: string;
 };
 
 export const experience: ExperienceItem[] = [
@@ -227,7 +226,6 @@ export const experience: ExperienceItem[] = [
     certificateFilename: "VISWAM_AI_Internship_Certificate.pdf",
     verifyUrl: "https://learning.swecha.org/mod/customcert/verify_certificate.php",
     verifyCode: "d9wKjoEc7A",
-    gitlabUrl: "https://code.swecha.org/laasya_4",
   },
 ];
 
